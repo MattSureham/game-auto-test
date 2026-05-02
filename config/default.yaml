@@ -1,0 +1,75 @@
+# Game-Auto-Test S0 Recon Configuration
+# Default settings for technical reconnaissance tests
+
+game:
+  # Window title keywords to search for (partial match, case-insensitive)
+  title_keywords:
+    - "鸣潮"
+    - "异环"
+    - "Wuthering"
+    - "wuthering"
+
+  # Process names to search for
+  process_names:
+    - "WutheringWaves.exe"
+    - "Client-Win64-Shipping.exe"
+
+recon:
+  t01_window:
+    enabled: true
+
+  t02_keyboard:
+    enabled: true
+    test_vk_code: 0x57          # 'W' key
+    test_duration_sec: 3.0      # how long to hold the key
+    frame_interval_sec: 0.1     # capture interval during test
+
+  t03_mouse:
+    enabled: true
+    click_count: 3              # number of test clicks
+
+  t04_capture:
+    enabled: true
+    backends:
+      - "mss"
+      - "bitblt"
+    num_frames: 30
+    test_occlusion: true
+
+  t05_guard:
+    enabled: false              # assigned to DeepSeek V4 Pro
+    emergency_hotkey: 0x1B      # ESC
+    pause_hotkey: 0x50          # P (Ctrl+Alt+P)
+    exit_hotkey: 0x51           # Q (Ctrl+Alt+Q)
+
+  t06_virtual:
+    enabled: false              # assigned to DeepSeek V4 Pro
+
+# Perception settings
+perception:
+  l0_diff:
+    threshold: 0.05
+    adaptive: true
+    noise_floor_samples: 30
+    grid_size: 32
+
+  capture:
+    primary_backend: "mss"
+    fallback_backend: "bitblt"
+
+# Input settings
+input:
+  timing:
+    profile: "human"            # human | human_fast | human_slow | poisson | instant
+
+# Safety
+safety:
+  auto_pause_on_focus_loss: true
+  freeze_detection_frames: 30
+  anomaly_diff_ratio: 0.70
+
+# Logging
+logging:
+  level: "INFO"                 # DEBUG | INFO | WARNING | ERROR
+  file: null                    # optional log file path
+  module_levels: {}             # per-module overrides
